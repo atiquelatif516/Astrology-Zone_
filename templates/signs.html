@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Astrology Zone</title>
+		<link rel="stylesheet" href="../static/styles.css">
+	</head>
+
+	<body>
+		<!-- back button -->
+		<div>
+			<input type="button" id="back" value="Back" onclick="history.back()" />
+		</div>
+		
+		<div id="header"><a href="/index"><h2>Astrology Zone</h2></a></div>
+		<div id="sign-no-padding">[ {{ signs }} ]</div>
+		<div class="general-info">
+			<h3>{{ symbol }}</h3>
+			<!-- retrieve "Main" section of Wiki page -->
+			<p>{{ wiki["Main"] }}</p>
+		</div>
+
+		<!-- service selections based on signs -->
+		<hr>
+		<div id="select">Select your service below</div>
+		<div class="select-class">
+			<a href="../horoscope/{{ signs }}">
+				<div class="select-list">Daily Horoscope
+				</div>
+			<a href="../compatibility/{{ signs }}">
+				<div class="select-list">Compatibility
+				</div>
+			<a href="../travel/{{ signs }}">
+				<div class="select-list" id="Aries">Destiny Travel
+				</div>
+		</div>
+	</body>
+</html>
